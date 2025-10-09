@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.mobvzadanie.HomeFragment"
+        android:label="Domov"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_login"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.mobvzadanie.LoginFragment"
+        android:label="Prihlásenie"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_result"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <!-- Tu pridáme argumenty -->
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.example.mobvzadanie.ResultFragment"
+        android:label="Výsledok"
+        tools:layout="@layout/fragment_result">
+        <argument
+            android:name="username"
+            app:argType="string" />
+        <argument
+            android:name="password"
+            app:argType="string" />
+    </fragment>
+</navigation>
