@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id("androidx.navigation.safeargs.kotlin") // Safe Args plugin
 }
 
 android {
@@ -37,10 +36,7 @@ android {
         jvmTarget = "11"
     }
 
-    // 🔹 Zapni View Binding
-    buildFeatures {
-        viewBinding = true
-    }
+
 }
 
 dependencies {
@@ -49,11 +45,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-
-    // 🔹 Navigation komponenty
-    implementation("androidx.navigation:navigation-fragment-ktx:2.9.5")
-    implementation("androidx.navigation:navigation-ui-ktx:2.9.5")
-
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
