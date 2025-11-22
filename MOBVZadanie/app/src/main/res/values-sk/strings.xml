@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome">Vitaj!</string>
+    <string name="login">Prihlásiť sa</string>
+    <string name="register">Registrovať sa</string>
+    <string name="username">Používateľské meno</string>
+    <string name="password">Heslo</string>
+    <string name="email">Email</string>
+    <string name="add_item">Pridať položku</string>
+    <string name="item">Položka</string>
+    <string name="list">Zoznam</string>
+    <string name="profil">Profil</string>
+    <string name="map">Mapa</string>
+    <string name="load_photos">Načítať Dáta</string>
+    <string name="enter_item_name">Zadajte názov položky</string>
+    <string name="generate">Generovať</string>
+    <string name="clear">Vyprázdniť</string>
+</resources>

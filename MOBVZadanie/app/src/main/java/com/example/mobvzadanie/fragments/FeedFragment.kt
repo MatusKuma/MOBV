@@ -1,8 +1,9 @@
-package com.example.mobvzadanie
+package com.example.mobvzadanie.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import com.example.mobvzadanie.R
 import com.example.mobvzadanie.databinding.FragmentFeedBinding
 
 class FeedFragment : Fragment(R.layout.fragment_feed) {
@@ -23,7 +24,9 @@ class FeedFragment : Fragment(R.layout.fragment_feed) {
             val selectedFragment = when(item.itemId) {
                 R.id.navigation_map -> MapFragment()
                 R.id.navigation_list -> ListFragment()
-                R.id.navigation_profile -> ProfileFragment()
+                R.id.navigation_livedata -> FeedDataFragment()
+                R.id.mars_photos -> MarsPhotosFragment()
+                R.id.navigation_number -> NumberFragment()
                 else -> MapFragment()
             }
 

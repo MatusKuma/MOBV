@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">MOBV Zadanie</string>
+    <string name="welcome">Welcome!</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+    <string name="add_item">Add Item</string>
+    <string name="item">Item</string>
+    <string name="list">List</string>
+    <string name="profil">Profile</string>
+    <string name="map">Map</string>
+    <string name="load_photos">Load Data</string>
+    <string name="enter_item_name">Enter item name</string>
+    <string name="generate">Generate</string>
+    <string name="clear">Clear</string>
 </resources>

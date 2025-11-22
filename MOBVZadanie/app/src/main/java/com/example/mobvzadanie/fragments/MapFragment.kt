@@ -1,8 +1,9 @@
-package com.example.mobvzadanie
+package com.example.mobvzadanie.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import com.example.mobvzadanie.R
 import com.mapbox.maps.MapView
 import com.mapbox.maps.Style
 

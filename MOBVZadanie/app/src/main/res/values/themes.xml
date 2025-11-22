@@ -1,9 +1,25 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MOBVZadanie" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- 🔸 Základná téma aplikácie -->
+    <style name="Base.Theme.MOBVZadanie" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Farby -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
+
+        <!-- Widget štýly -->
+        <item name="android:buttonStyle">@style/Base.Button</item>
+        <item name="android:textViewStyle">@style/Base.TextView</item>
+        <item name="textInputStyle">@style/Base.EditText</item>
+
+        <!-- Zakázanie ActionBaru -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
     </style>
 
+    <!-- 🔹 Finálna téma -->
     <style name="Theme.MOBVZadanie" parent="Base.Theme.MOBVZadanie" />
+
 </resources>
