@@ -2,18 +2,14 @@ package com.example.mobvzadanie.fragments
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModel
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.findNavController
 import com.example.mobvzadanie.R
 import com.example.mobvzadanie.viewmodels.AuthViewModel
 import com.example.mobvzadanie.data.DataRepository
 import com.example.mobvzadanie.databinding.FragmentRegisterBinding
-import com.example.mobvzadanie.viewmodels.RegisterViewModel
 import com.google.android.material.snackbar.Snackbar
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
@@ -35,18 +31,41 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentRegisterBinding.bind(view)
+        viewModel.clear()
+        // Pozorovanie LiveData s bezpečnou kontrolou null
+        viewModel.registrationResult.observe(viewLifecycleOwner) { result ->
+            if (result == null) return@observe
 
+            val (message, user) = result
 
-
-        // Pozorovanie LiveData
-        viewModel.registrationResult.observe(viewLifecycleOwner){
-            if (it.second != null){
-                requireView().findNavController().navigate(R.id.action_registerFragment_to_feedFragment)
-            }else{
+            if (user != null) {
+                // Skontrolujeme špeciálne hodnoty uid
+                when (user.id) {
+                    "-1" -> { // Username už existuje
+                        Snackbar.make(
+                            view.findViewById(R.id.btnRegisterSubmit),
+                            "Používateľské meno už existuje. Vyberte iné.",
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                    "-2" -> { // Email už existuje
+                        Snackbar.make(
+                            view.findViewById(R.id.btnRegisterSubmit),
+                            "Email už existuje. Použite iný email.",
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                    }
+                    else -> {
+                        // Úspešná registrácia
+                        requireView().findNavController().navigate(R.id.action_registerFragment_to_feedFragment)
+                    }
+                }
+            } else {
+                // Iná chyba, napr. prázdne polia alebo sieť
                 Snackbar.make(
                     view.findViewById(R.id.btnRegisterSubmit),
-                    it.first,
-                    Snackbar.LENGTH_SHORT
+                    message,
+                    Snackbar.LENGTH_LONG
                 ).show()
             }
         }

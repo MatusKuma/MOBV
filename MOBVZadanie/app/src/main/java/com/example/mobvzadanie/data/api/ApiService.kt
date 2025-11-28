@@ -3,6 +3,8 @@ package com.example.mobvzadanie.data.api
 import android.content.Context
 import com.example.mobvzadanie.data.api.helper.AuthInterceptor
 import com.example.mobvzadanie.data.api.helper.TokenAuthenticator
+import com.example.mobvzadanie.data.api.model.ChangePasswordRequest
+import com.example.mobvzadanie.data.api.model.ChangePasswordResponse
 import com.example.mobvzadanie.data.api.model.GeofenceResponse
 import com.example.mobvzadanie.data.api.model.LoginResponse
 import com.example.mobvzadanie.data.api.model.RefreshTokenRequest
@@ -47,6 +49,18 @@ interface ApiService {
 
     @GET("geofence/list.php")
     suspend fun listGeofence(): Response<GeofenceResponse>
+
+    @POST("user/password.php")
+    suspend fun changePassword(
+        @Body request: ChangePasswordRequest
+    ): Response<ChangePasswordResponse>
+
+    @POST("user/reset.php")
+    suspend fun resetPassword(
+        @Body request: Map<String, String>
+    ): Response<Map<String, String>>
+
+
 
     companion object {
         fun create(context: Context): ApiService {

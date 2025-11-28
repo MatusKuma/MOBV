@@ -24,9 +24,7 @@ class FeedFragment : Fragment(R.layout.fragment_feed) {
             val selectedFragment = when(item.itemId) {
                 R.id.navigation_map -> MapFragment()
                 R.id.navigation_list -> ListFragment()
-                R.id.navigation_livedata -> FeedDataFragment()
-                R.id.mars_photos -> MarsPhotosFragment()
-                R.id.navigation_number -> NumberFragment()
+                R.id.navigation_profile -> ProfileFragment()
                 else -> MapFragment()
             }
 

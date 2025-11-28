@@ -38,3 +38,13 @@ data class GeofenceMeResponse(
     val lon: Double,
     val radius: Double
 )
+
+data class ChangePasswordResponse(
+    val status: String
+)
+
+data class PhotoResponse(
+    val id: Int,
+    val name: String,
+    val photo: String
+)

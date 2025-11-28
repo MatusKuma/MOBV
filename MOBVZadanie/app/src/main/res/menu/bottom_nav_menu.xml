@@ -8,20 +8,9 @@
         android:id="@+id/navigation_list"
         android:icon="@drawable/list_icon"
         android:title="@string/list" />
-<!--    <item-->
-<!--        android:id="@+id/navigation_profile"-->
-<!--        android:icon="@drawable/profile_icon"-->
-<!--        android:title="@string/profil" />-->
     <item
-        android:id="@+id/navigation_livedata"
-        android:icon="@drawable/list_icon"
-        android:title="LiveData" />
-    <item
-        android:id="@+id/mars_photos"
-        android:icon="@drawable/mars_ic"
-        android:title="Mars Photos" />
-    <item
-        android:id="@+id/navigation_number"
-        android:icon="@drawable/number_ic"
-        android:title="Generator" />
+        android:id="@+id/navigation_profile"
+        android:icon="@drawable/profile_icon"
+        android:title="@string/profile" />
+
 </menu>

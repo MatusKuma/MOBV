@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     app:startDestination="@id/welcomeFragment">
-
     <!-- Welcome obrazovka -->
     <fragment
         android:id="@+id/welcomeFragment"
@@ -49,12 +48,41 @@
         android:id="@+id/feedFragment"
         android:name="com.example.mobvzadanie.fragments.FeedFragment"
         android:label="Feed"
-        tools:layout="@layout/fragment_feed" />
+        tools:layout="@layout/fragment_feed"
+
+        />
 
     <fragment
         android:id="@+id/listFragment"
         android:name="com.example.mobvzadanie.fragments.ListFragment"
-        android:label="Zoznam"
+        android:label="@string/list"
         tools:layout="@layout/fragment_list" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.mobvzadanie.fragments.ProfileFragment"
+        android:label="@string/profile"
+        tools:layout="@layout/fragment_profile" />
+
+
+
+
+
+    <!-- Testovací fragment pre registráciu a login -->
+    <fragment
+        android:id="@+id/testAuthFragment"
+        android:name="com.example.mobvzadanie.fragments.TestAuthFragment"
+        android:label="Test Auth"
+        tools:layout="@layout/fragment_test_auth">
+
+        <action
+            android:id="@+id/action_testAuthFragment_to_feedFragment"
+            app:destination="@id/feedFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.example.mobvzadanie.fragments.ChangePasswordFragment"
+        tools:layout="@layout/fragment_change_password" />
 
 </navigation>
