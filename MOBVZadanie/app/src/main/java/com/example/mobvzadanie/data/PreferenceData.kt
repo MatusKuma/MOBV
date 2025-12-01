@@ -48,13 +48,16 @@ class PreferenceData private constructor() {
     }
 
     // --- PROFILE PHOTO ---
-    fun saveProfilePhoto(context: Context, photoUrl: String?) {
-        getPrefs(context).edit().putString(KEY_PROFILE_PHOTO, photoUrl).apply()
+    fun saveProfilePhoto(context: Context, url: String) {
+        val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+        prefs.edit().putString("profile_photo", url).apply()
     }
 
     fun getProfilePhoto(context: Context): String? {
-        return getPrefs(context).getString(KEY_PROFILE_PHOTO, null)
+        val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+        return prefs.getString("profile_photo", null)
     }
+
 
     // --- TOKENS ---
     fun saveAccessToken(context: Context, token: String) {

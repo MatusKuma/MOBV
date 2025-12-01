@@ -6,6 +6,8 @@ import com.example.mobvzadanie.data.api.helper.TokenAuthenticator
 import com.example.mobvzadanie.data.api.model.ChangePasswordRequest
 import com.example.mobvzadanie.data.api.model.ChangePasswordResponse
 import com.example.mobvzadanie.data.api.model.GeofenceResponse
+import com.example.mobvzadanie.data.api.model.GeofenceUpdateRequest
+import com.example.mobvzadanie.data.api.model.GeofenceUpdateResponse
 import com.example.mobvzadanie.data.api.model.LoginResponse
 import com.example.mobvzadanie.data.api.model.RefreshTokenRequest
 import com.example.mobvzadanie.data.api.model.RefreshTokenResponse
@@ -19,6 +21,7 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Headers
 import retrofit2.http.POST
@@ -59,6 +62,12 @@ interface ApiService {
     suspend fun resetPassword(
         @Body request: Map<String, String>
     ): Response<Map<String, String>>
+
+    @POST("geofence/update.php")
+    suspend fun updateGeofence(@Body body: GeofenceUpdateRequest): Response<GeofenceUpdateResponse>
+
+    @DELETE("geofence/update.php")
+    suspend fun deleteGeofence(): Response<GeofenceUpdateResponse>
 
 
 

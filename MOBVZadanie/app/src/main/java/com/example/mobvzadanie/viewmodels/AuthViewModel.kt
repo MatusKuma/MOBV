@@ -38,10 +38,10 @@ class AuthViewModel(private val dataRepository: DataRepository) : ViewModel() {
     }
 
     fun clear() {
-        _loginResult.value = null
-        _registrationResult.value = null
-        _changePasswordResult.value = null
-        _resetPasswordResult.value = null
+        _loginResult.value = "" to null
+        _registrationResult.value = "" to  null
+        _changePasswordResult.value = "" to  false
+        _resetPasswordResult.value = "" to  false
     }
 
 

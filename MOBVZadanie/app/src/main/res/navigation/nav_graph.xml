@@ -66,23 +66,19 @@
 
 
 
-
-
-    <!-- Testovací fragment pre registráciu a login -->
-    <fragment
-        android:id="@+id/testAuthFragment"
-        android:name="com.example.mobvzadanie.fragments.TestAuthFragment"
-        android:label="Test Auth"
-        tools:layout="@layout/fragment_test_auth">
-
-        <action
-            android:id="@+id/action_testAuthFragment_to_feedFragment"
-            app:destination="@id/feedFragment" />
-    </fragment>
-
     <fragment
         android:id="@+id/changePasswordFragment"
         android:name="com.example.mobvzadanie.fragments.ChangePasswordFragment"
         tools:layout="@layout/fragment_change_password" />
+
+    <fragment
+        android:id="@+id/userFragment"
+        android:name="com.example.mobvzadanie.fragments.UserFragment"
+        android:label="User Detail">
+        <argument
+            android:name="userId"
+            app:argType="string" />
+    </fragment>
+
 
 </navigation>

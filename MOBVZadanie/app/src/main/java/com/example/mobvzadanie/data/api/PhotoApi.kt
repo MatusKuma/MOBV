@@ -25,8 +25,6 @@ interface PhotoApi {
 
     @DELETE("photo.php")
     suspend fun deletePhoto(
-        @Header("Authorization") token: String,
-        @Header("x-apikey") apiKey: String
     ): Response<PhotoResponse>
 
 

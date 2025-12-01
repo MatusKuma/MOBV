@@ -48,3 +48,5 @@ data class PhotoResponse(
     val name: String,
     val photo: String
 )
+
+data class GeofenceUpdateResponse(val success: String)

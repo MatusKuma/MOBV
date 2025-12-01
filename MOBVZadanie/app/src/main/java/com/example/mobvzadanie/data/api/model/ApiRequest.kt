@@ -10,3 +10,5 @@ data class ChangePasswordRequest(
     val old_password: String,
     val new_password: String
 )
+
+data class GeofenceUpdateRequest(val lat: Double, val lon: Double, val radius: Double)

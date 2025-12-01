@@ -84,6 +84,15 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.05" />
 
+        <androidx.appcompat.widget.SwitchCompat
+            android:layout_margin="16dp"
+            android:id="@+id/location_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/btnDeletePhoto"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
         <Button
             android:id="@+id/btnUploadPhoto"
             android:layout_width="wrap_content"

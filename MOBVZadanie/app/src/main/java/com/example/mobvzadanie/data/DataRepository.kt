@@ -2,26 +2,22 @@ package com.example.mobvzadanie.data
 
 import android.content.Context
 import android.net.Uri
-import com.example.mobvzadanie.config.AppConfig
 import com.example.mobvzadanie.data.api.ApiService
 import com.example.mobvzadanie.data.api.PhotoApi
 import com.example.mobvzadanie.data.api.model.ChangePasswordRequest
+import com.example.mobvzadanie.data.api.model.GeofenceUpdateRequest
 import com.example.mobvzadanie.data.api.model.UserLoginRequest
 import com.example.mobvzadanie.data.api.model.UserRegistrationRequest
 import com.example.mobvzadanie.data.model.User
 import com.example.mobvzadanie.db.AppRoomDatabase
-import com.example.mobvzadanie.db.LocalCache
+import com.example.mobvzadanie.db.entities.GeofenceEntity
 import com.example.mobvzadanie.db.entities.UserEntity
-import com.google.gson.Gson
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
-import okhttp3.Request
-import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
-import org.json.JSONObject
+import venaka.bioapp.data.db.LocalCache
 import java.io.File
 import java.io.IOException
-import kotlin.jvm.java
 
 class DataRepository private constructor(
     private val service: ApiService,
@@ -176,34 +172,40 @@ class DataRepository private constructor(
         }
     }
 
-    suspend fun uploadImage(imageUri: Uri) {
-
+    suspend fun uploadImage(imageUri: Uri): String {
         val file = File(imageUri.path ?: "")
-        val requestFile = RequestBody.create("image/jpg".toMediaTypeOrNull(), file)
-
+        val requestFile = file.asRequestBody("image/jpeg".toMediaTypeOrNull())
         val body = MultipartBody.Part.createFormData("image", file.name, requestFile)
 
-        // Call the uploadImage method
-        PhotoService.uploadImage(body)
+        val response = PhotoService.uploadImage(body)
 
+        if (response.isSuccessful && response.body() != null) {
+            val serverPhotoUrl = resolvePhotoUrl(response.body()!!.photo) // Vyrieši relatívnu URL na full URL
+            // Uložíme URL zo servera
+            PreferenceData.getInstance().saveProfilePhoto(context, serverPhotoUrl)
+            return serverPhotoUrl
+        } else {
+            throw Exception("Upload failed")
+        }
     }
 
+    fun resolvePhotoUrl(relative: String): String {
+        return "https://upload.mcomputing.eu/${relative.removePrefix("../")}"
+    }
     suspend fun deleteUserPhoto(context: Context): Pair<String, Boolean> {
         return try {
-            val token = PreferenceData.getInstance().getAccessToken(context)?.let { "Bearer $it" }
-                ?: return Pair("Chýba access token", false)
-
-            val response = PhotoApi.create(context).deletePhoto(token, AppConfig.API_KEY)
+            val response = PhotoService.deletePhoto()
 
             if (response.isSuccessful && response.body() != null) {
+                // Uložíme prázdny string namiesto null
                 PreferenceData.getInstance().saveProfilePhoto(context, "")
-                Pair("Fotka bola odstránená", true)
+                "Fotka bola odstránená" to true
             } else {
-                Pair("Chyba pri odstraňovaní fotky", false)
+                "Chyba pri odstraňovaní fotky" to false
             }
 
         } catch (e: Exception) {
-            Pair("Sieťová chyba: ${e.message}", false)
+            "Sieťová chyba: ${e.message}" to false
         }
     }
 
@@ -273,4 +275,74 @@ class DataRepository private constructor(
     }
 
     fun getUsers() = cache.getUsers()
+
+    suspend fun getUsersList() = cache.getUsersList()
+
+    suspend fun insertGeofence(item: GeofenceEntity) {
+        cache.insertGeofence(item)
+        try {
+            val response =
+                service.updateGeofence(GeofenceUpdateRequest(item.lat, item.lon, item.radius))
+
+            if (response.isSuccessful) {
+                response.body()?.let {
+
+                    item.uploaded = true
+                    cache.insertGeofence(item)
+                    return
+                }
+            }
+
+            return
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    suspend fun removeGeofence(): String {
+        try {
+            val response = service.deleteGeofence()
+
+            return if (response.isSuccessful && response.body()?.success == "true") {
+                ""
+            } else {
+                "Failed to remove geofence"
+            }
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return "Check internet connection. Failed to remove geofence."
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+            return "Fatal error. Failed to remove geofence."
+        }
+    }
+    suspend fun apiListGeofence(): String {
+        try {
+            val response = service.listGeofence()
+
+            if (response.isSuccessful) {
+                response.body()?.list?.let {
+                    val users = it.map {
+                        UserEntity(
+                            it.uid, it.name, it.updated,
+                            0.0, 0.0, it.radius, it.photo
+                        )
+                    }
+                    cache.insertUserItems(users)
+                    return ""
+                }
+            }
+
+            return "Failed to load users"
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return "Check internet connection. Failed to load users."
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+        return "Fatal error. Failed to load users."
+    }
 }
