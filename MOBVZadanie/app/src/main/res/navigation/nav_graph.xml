@@ -2,39 +2,83 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    app:startDestination="@id/homeFragment">
-
+    app:startDestination="@id/welcomeFragment">
+    <!-- Welcome obrazovka -->
     <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.example.mobvzadanie.HomeFragment"
-        android:label="Domov"
-        tools:layout="@layout/fragment_home">
+        android:id="@+id/welcomeFragment"
+        android:name="com.example.mobvzadanie.fragments.WelcomeFragment"
+        android:label="Welcome"
+        tools:layout="@layout/fragment_welcome">
+
         <action
-            android:id="@+id/action_home_to_login"
+            android:id="@+id/action_welcomeFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
+
+        <action
+            android:id="@+id/action_welcomeFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
     </fragment>
 
+    <!-- Login obrazovka -->
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.mobvzadanie.LoginFragment"
-        android:label="Prihlásenie"
+        android:name="com.example.mobvzadanie.fragments.LoginFragment"
+        android:label="Login"
         tools:layout="@layout/fragment_login">
+
         <action
-            android:id="@+id/action_login_to_result"
-            app:destination="@id/resultFragment" />
+            android:id="@+id/action_loginFragment_to_feedFragment"
+            app:destination="@id/feedFragment" />
     </fragment>
 
-    <!-- Tu pridáme argumenty -->
+    <!-- Register obrazovka -->
     <fragment
-        android:id="@+id/resultFragment"
-        android:name="com.example.mobvzadanie.ResultFragment"
-        android:label="Výsledok"
-        tools:layout="@layout/fragment_result">
+        android:id="@+id/registerFragment"
+        android:name="com.example.mobvzadanie.fragments.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+
+        <action
+            android:id="@+id/action_registerFragment_to_feedFragment"
+            app:destination="@id/feedFragment" />
+    </fragment>
+
+    <!-- Hlavná aplikácia (dolné menu + mapa, zoznam, profil) -->
+    <fragment
+        android:id="@+id/feedFragment"
+        android:name="com.example.mobvzadanie.fragments.FeedFragment"
+        android:label="Feed"
+        tools:layout="@layout/fragment_feed"
+
+        />
+
+    <fragment
+        android:id="@+id/listFragment"
+        android:name="com.example.mobvzadanie.fragments.ListFragment"
+        android:label="@string/list"
+        tools:layout="@layout/fragment_list" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.mobvzadanie.fragments.ProfileFragment"
+        android:label="@string/profile"
+        tools:layout="@layout/fragment_profile" />
+
+
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="com.example.mobvzadanie.fragments.ChangePasswordFragment"
+        tools:layout="@layout/fragment_change_password" />
+
+    <fragment
+        android:id="@+id/userFragment"
+        android:name="com.example.mobvzadanie.fragments.UserFragment"
+        android:label="User Detail">
         <argument
-            android:name="username"
-            app:argType="string" />
-        <argument
-            android:name="password"
+            android:name="userId"
             app:argType="string" />
     </fragment>
+
+
 </navigation>
