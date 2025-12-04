@@ -1,11 +1,9 @@
-package com.example.mobvzadanie.data.api.helper
+package com.example.mobvzadanie.data.api.helpers
 
 import android.content.Context
-import com.example.mobvzadanie.config.AppConfig
 import com.example.mobvzadanie.data.PreferenceData
 import okhttp3.Interceptor
 import okhttp3.Response
-
 
 class AuthInterceptor(private val context: Context) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -36,7 +34,7 @@ class AuthInterceptor(private val context: Context) : Interceptor {
         }
 
         // add api key to each request
-        request.addHeader("x-apikey", AppConfig.API_KEY)
+        request.addHeader("x-apikey", "c95332ee022df8c953ce470261efc695ecf3e784")
 
         return chain.proceed(request.build())
     }
