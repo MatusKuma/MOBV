@@ -1,39 +1,38 @@
 package com.example.mobvzadanie.workers
 
-
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
-import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.example.mobvzadanie.R
 import com.example.mobvzadanie.data.DataRepository
+import com.example.mobvzadanie.R
 
 class MyWorker(appContext: Context, workerParams: WorkerParameters) :
     CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
         // Tu môžete vykonávať asynchrónnu prácu
-        Log.d("MyWorker", "spustenie workera")
-        DataRepository.getInstance(applicationContext).apiListGeofence()
-
+        DataRepository.Companion.getInstance(applicationContext).apiListGeofence()
         createNotification(applicationContext)
-
         return Result.success()
     }
 
     suspend fun createNotification(context: Context) {
 
-        val users = DataRepository.getInstance(context).getUsersList() ?: emptyList()
+        val users = DataRepository.Companion.getInstance(context).getUsersList() ?: emptyList()
 
         val name = "MOBV Zadanie"
-        val descriptionText = "V okolí je ${users.size} používateľov"
+        var descriptionText = ""
+        if (users.size>1)
+            descriptionText = "V okolí je ${users.size} používateľov"
+        else
+            descriptionText = "V okolí je ${users.size} používateľ"
         val text = users.joinToString { it.name }
         val importance = NotificationManager.IMPORTANCE_DEFAULT
         val channel_id = "kanal-1"
@@ -59,7 +58,6 @@ class MyWorker(appContext: Context, workerParams: WorkerParameters) :
                 Manifest.permission.POST_NOTIFICATIONS
             ) != PackageManager.PERMISSION_GRANTED
         ) {
-            Log.d("Notifikacia", "Chyba povolenie na notifikaciu");
             return
         }
 

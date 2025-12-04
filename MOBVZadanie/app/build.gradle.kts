@@ -45,7 +45,6 @@ android {
 
 
     buildFeatures {
-        viewBinding = true
         dataBinding = true
     }
 }
@@ -61,7 +60,8 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.4")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.4")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
-
+    implementation("com.mapbox.maps:android:10.14.0")
+// posledná verzia SDK
     // Mapy
     implementation("com.mapbox.maps:android:10.16.0")
     implementation("com.google.android.gms:play-services-location:21.0.1")

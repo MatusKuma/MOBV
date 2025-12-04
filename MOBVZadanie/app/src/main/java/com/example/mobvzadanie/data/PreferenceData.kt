@@ -2,49 +2,51 @@ package com.example.mobvzadanie.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.example.mobvzadanie.config.AppConfig
 import com.example.mobvzadanie.data.model.User
 
 class PreferenceData private constructor() {
 
-    private fun getPrefs(context: Context): SharedPreferences {
-        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private fun getSharedPreferences(context: Context?): SharedPreferences? {
+        return context?.getSharedPreferences(
+            shpKey, Context.MODE_PRIVATE
+        )
     }
 
-    // --- VŠETKO CLEAR ---
-    fun clearData(context: Context) {
-        getPrefs(context).edit().clear().apply()
-    }
-
-    // --- USER ---
-    fun putUser(context: Context, user: User?) {
-        val editor = getPrefs(context).edit()
-        if (user != null) editor.putString(KEY_USER, user.toJson())
-        else editor.remove(KEY_USER)
+    fun clearData(context: Context?) {
+        val sharedPref = getSharedPreferences(context) ?: return
+        val editor = sharedPref.edit()
+        editor.clear()
         editor.apply()
     }
 
-    fun getUser(context: Context): User? {
-        val json = getPrefs(context).getString(KEY_USER, null) ?: return null
-        return User.fromJson(json)
+    fun putUser(context: Context?, user: User?) {
+        val sharedPref = getSharedPreferences(context) ?: return
+        val editor = sharedPref.edit()
+        user?.toJson()?.let {
+            editor.putString(userKey, it)
+        } ?: editor.remove(userKey)
+
+        editor.apply()
     }
 
-    // --- SHARING ---
-    fun putSharing(context: Context, sharing: Boolean) {
-        getPrefs(context).edit().putBoolean(KEY_SHARING, sharing).apply()
+    fun getUser(context: Context?): User? {
+        val sharedPref = getSharedPreferences(context) ?: return null
+        val json = sharedPref.getString(userKey, null) ?: return null
+
+        return User.Companion.fromJson(json)
+    }
+    fun putSharing(context: Context?, sharing: Boolean) {
+        val sharedPref = getSharedPreferences(context) ?: return
+        val editor = sharedPref.edit()
+        editor.putBoolean(sharingKey, sharing)
+        editor.apply()
     }
 
-    fun getSharing(context: Context): Boolean {
-        return getPrefs(context).getBoolean(KEY_SHARING, false)
-    }
+    fun getSharing(context: Context?): Boolean {
+        val sharedPref = getSharedPreferences(context) ?: return false
+        val sharing = sharedPref.getBoolean(sharingKey, false)
 
-    // --- PASSWORD RESET FLAG ---
-    fun setPasswordResetRequested(context: Context, requested: Boolean) {
-        getPrefs(context).edit().putBoolean(KEY_PASSWORD_RESET, requested).apply()
-    }
-
-    fun isPasswordResetRequested(context: Context): Boolean {
-        return getPrefs(context).getBoolean(KEY_PASSWORD_RESET, false)
+        return sharing
     }
 
     // --- PROFILE PHOTO ---
@@ -58,40 +60,49 @@ class PreferenceData private constructor() {
         return prefs.getString("profile_photo", null)
     }
 
-
-    // --- TOKENS ---
-    fun saveAccessToken(context: Context, token: String) {
-        getPrefs(context).edit().putString(KEY_ACCESS_TOKEN, token).apply()
+    fun putAccessToken(context: Context?, token: String?) {
+        val sharedPref = getSharedPreferences(context) ?: return
+        val editor = sharedPref.edit()
+        token?.let {
+            editor.putString("access_token", it)
+        } ?: editor.remove("access_token")
+        editor.apply()
     }
 
-    fun getAccessToken(context: Context): String? {
-        return getPrefs(context).getString(KEY_ACCESS_TOKEN, null)
+    fun getAccessToken(context: Context?): String? {
+        val sharedPref = getSharedPreferences(context) ?: return null
+        return sharedPref.getString("access_token", null)
     }
 
-    fun saveRefreshToken(context: Context, token: String) {
-        getPrefs(context).edit().putString(KEY_REFRESH_TOKEN, token).apply()
+    fun putRefreshToken(context: Context?, token: String?) {
+        val sharedPref = getSharedPreferences(context) ?: return
+        val editor = sharedPref.edit()
+        token?.let {
+            editor.putString("refresh_token", it)
+        } ?: editor.remove("refresh_token")
+        editor.apply()
     }
 
-    fun getRefreshToken(context: Context): String? {
-        return getPrefs(context).getString(KEY_REFRESH_TOKEN, null)
+    fun getRefreshToken(context: Context?): String? {
+        val sharedPref = getSharedPreferences(context) ?: return null
+        return sharedPref.getString("refresh_token", null)
     }
-
     companion object {
         @Volatile
         private var INSTANCE: PreferenceData? = null
+
         private val lock = Any()
 
         fun getInstance(): PreferenceData =
             INSTANCE ?: synchronized(lock) {
-                INSTANCE ?: PreferenceData().also { INSTANCE = it }
+                INSTANCE
+                    ?: PreferenceData().also { INSTANCE = it }
             }
 
-        private const val PREFS_NAME = "APP_PREFS"  // jednotné meno pre všetky preferencie
-        private const val KEY_USER = "userKey"
-        private const val KEY_SHARING = "sharingKey"
-        private const val KEY_PASSWORD_RESET = "password_reset_requested"
-        private const val KEY_PROFILE_PHOTO = "profile_photo"
-        private const val KEY_ACCESS_TOKEN = "access_token"
-        private const val KEY_REFRESH_TOKEN = "refresh_token"
+        private const val shpKey = "com.example.mobvzadanie"
+        private const val userKey = "userKey"
+        private const val sharingKey = "sharingKey"
+        private const val sharingKeyAuto = "sharingKeyAuto"
     }
+
 }

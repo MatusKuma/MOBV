@@ -1,119 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="model"
+            type="com.example.mobvzadanie.viewmodels.ProfileViewModel" />
+    </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <!-- Username -->
-        <TextView
-            android:id="@+id/tvProfileUsername"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="8dp"
-            android:text="@string/username"
-            android:textSize="20sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnDeletePhoto" />
+        android:layout_height="match_parent"
+        android:padding="16dp">
 
 
-
-        <!-- UID -->
-        <TextView
-            android:id="@+id/tvProfileUid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="UID"
-            android:padding="8dp"
-            app:layout_constraintTop_toBottomOf="@id/tvProfileUsername"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- Access token -->
-
-
-        <!-- Zmena hesla -->
-        <Button
-            android:id="@+id/btnChangePassword"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/change_password"
-            app:layout_constraintBottom_toTopOf="@+id/btnProfileLogout"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.497"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvProfileUid"
-            app:layout_constraintVertical_bias="1.0" />
-
-        <!-- Odhlásenie -->
-        <Button
-            android:id="@+id/btnProfileLogout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="8dp"
-            android:text="@string/logout"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvProfileUid"
-            app:layout_constraintVertical_bias="1.0" />
-
-        <!-- Profilová fotka -->
-
-        <!-- Upload fotky -->
-
+        <!-- Profile Image -->
         <ImageView
-            android:id="@+id/imgProfilePhoto"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:background="@drawable/circle_background"
-            android:clipToOutline="true"
+            android:id="@+id/icon_profile_large"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/ic_launcher_background"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:imageUrl="@{model.getPhotoUrl()}"
+            android:layout_marginTop="35dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.517"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.05" />
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- User Name -->
+        <TextView
+            android:id="@+id/text_user_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@={model.userName}"
+            android:textSize="30sp"
+            app:layout_constraintTop_toBottomOf="@id/icon_profile_large"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp"
+            style="@style/Base.TextView.Large"
+            />
+
+        <!-- User ID -->
+        <TextView
+            android:id="@+id/text_user_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@={model.userId}"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@id/text_user_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="4dp"
+            style="@style/Base.TextView"/>
+
+        <!-- Upload and Delete buttons side by side -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/uploadPhotoBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/upload_photo"
+            app:layout_constraintTop_toBottomOf="@id/text_user_id"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/deletePhotoBtn"
+            android:layout_marginTop="8dp"
+            style="@style/Base.Button"
+            android:backgroundTint="#FF3700B3"
+            />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/deletePhotoBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/delete_photo"
+            app:layout_constraintTop_toBottomOf="@id/text_user_id"
+            app:layout_constraintStart_toEndOf="@id/uploadPhotoBtn"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"
+            style="@style/Base.Button"
+            />
+
+        <!-- Location sharing text and switch -->
+        <TextView
+            android:id="@+id/text_location_share"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/share_location"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@id/uploadPhotoBtn"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"
+            style="@style/Base.TextView"
+            />
 
         <androidx.appcompat.widget.SwitchCompat
-            android:layout_margin="16dp"
             android:id="@+id/location_switch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/btnDeletePhoto"
+            android:layout_marginTop="4dp"
+            android:checked="@={model.sharingLocation}"
+            app:layout_constraintTop_toBottomOf="@id/text_location_share"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Map -->
+
+        <!-- Change password button -->
+        <com.mapbox.maps.MapView
+            android:id="@+id/map"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="5dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/location_switch" />
+
+        <Button
+            android:id="@+id/change_password_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/change_password"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/map"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            style="@style/Base.Button"
+            />
+
+        <!-- Logout button -->
+        <Button
+            android:id="@+id/logout_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/logout"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/change_password_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/custom_layout"
+            style="@style/Base.Button"
+            android:layout_marginBottom="15dp"
+            />
+
+        <!-- Custom bottom layout -->
+        <com.example.mobvzadanie.ui.custom.CustomConstraintLayout
+            android:id="@+id/custom_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:background="@color/custom_background_color"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-
-        <Button
-            android:id="@+id/btnUploadPhoto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nahrať fotku"
-            app:layout_constraintTop_toBottomOf="@id/imgProfilePhoto"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="8dp"/>
-
-        <!-- Odstránenie fotky -->
-        <Button
-            android:id="@+id/btnDeletePhoto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Odstrániť fotku"
-            app:layout_constraintTop_toBottomOf="@id/btnUploadPhoto"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="8dp"/>
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-</androidx.core.widget.NestedScrollView>
+</layout>

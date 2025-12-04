@@ -1,0 +1,7 @@
+<resources>
+    <color name="text_title">#FFFFFF</color>
+    <color name="custom_background_color">#000000</color>
+    <color name="icon_background">#000000</color> <!-- Black background for dark mode -->
+    <color name="icon_tint">#626262</color> <!-- White icons for dark mode -->
+    <color name="text_color">#A9A9A9</color>
+</resources>

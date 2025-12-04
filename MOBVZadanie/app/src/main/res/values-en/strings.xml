@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MOBV Assignment</string>
+    <string name="mapbox_access_token">pk.eyJ1IjoidnJhYmVsbWFyaWFuIiwiYSI6ImNtMjA2eWc0ejBlZnoybHF0cnB6MTZudTAifQ.pVMj0XLytVQRfmumdnEFyg</string>
+    <string name="main_text">Mobile Computing</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="input_name">Username</string>
+    <string name="input_pwd">Password</string>
+    <string name="login_btn">Log in</string>
+    <string name="email">Email</string>
+    <string name="email_input">Your email</string>
+    <string name="username">Username</string>
+    <string name="username_input">Your username</string>
+    <string name="password">Password</string>
+    <string name="pwd_input">Your password</string>
+    <string name="repeat_pwd">Repeat password</string>
+    <string name="register_btn">Register</string>
+    <string name="map">Map</string>
+    <string name="profile">Profile</string>
+    <string name="list">List</string>
+    <string name="change_password">Change Password</string>
+    <string name="old_password">Old Password</string>
+    <string name="new_password">New Password</string>
+    <string name="upload_photo">Upload Photo</string>
+    <string name="delete_photo">Delete Photo</string>
+    <string name="share_location">Share Location</string>
+    <string name="logout">Log out</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="last_updated">Last updated: %1$s</string>
+    <string name="turn_on_sharing_location">TURN ON SHARING LOCATION</string>
+
+</resources>
