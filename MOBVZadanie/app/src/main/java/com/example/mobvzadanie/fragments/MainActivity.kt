@@ -1,7 +1,7 @@
 package com.example.mobvzadanie.fragments
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 import com.example.mobvzadanie.R
 
 class MainActivity : AppCompatActivity() {

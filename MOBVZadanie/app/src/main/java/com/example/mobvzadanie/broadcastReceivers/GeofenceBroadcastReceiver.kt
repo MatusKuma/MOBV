@@ -1,6 +1,5 @@
 package com.example.mobvzadanie.broadcastReceivers
 
-
 import android.Manifest
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -10,13 +9,12 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.util.Log
 import androidx.core.app.ActivityCompat
+import com.example.mobvzadanie.data.DataRepository
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofenceStatusCodes
 import com.google.android.gms.location.GeofencingEvent
 import com.google.android.gms.location.GeofencingRequest
 import com.google.android.gms.location.LocationServices
-import com.example.mobvzadanie.data.DataRepository
-import com.example.mobvzadanie.db.entities.GeofenceEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -30,26 +28,21 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             Log.e("GeofenceBroadcastReceiver", "error 1")
             return
         }
-
         val geofencingEvent = GeofencingEvent.fromIntent(intent)
-
         if (geofencingEvent == null) {
             // error
             Log.e("GeofenceBroadcastReceiver", "error 2")
             return
         }
-
         if (geofencingEvent.hasError()) {
-            val errorMessage = GeofenceStatusCodes
+            GeofenceStatusCodes
                 .getStatusCodeString(geofencingEvent.errorCode)
             //send error message to user using notification
             Log.e("GeofenceBroadcastReceiver", "error 3")
             return
         }
-
         // Get the transition type.
         val geofenceTransition = geofencingEvent.geofenceTransition
-
         if (geofenceTransition == Geofence.GEOFENCE_TRANSITION_EXIT) {
             val triggeringLocation = geofencingEvent.triggeringLocation
             if (context == null || triggeringLocation == null) {
@@ -68,20 +61,17 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
 
         val geofence = Geofence.Builder()
             .setRequestId("my-geofence")
-            .setCircularRegion(location.latitude, location.longitude, 100f) // 100m polomer
+            .setCircularRegion(location.latitude, location.longitude, 100f) // 150m polomer
             .setExpirationDuration(Geofence.NEVER_EXPIRE)
             .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_EXIT)
             .build()
-
         val geofencingRequest = GeofencingRequest.Builder()
             .setInitialTrigger(GeofencingRequest.INITIAL_TRIGGER_ENTER)
             .addGeofence(geofence)
             .build()
-
         val intent = Intent(context, GeofenceBroadcastReceiver::class.java)
         val geofencePendingIntent =
-            PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT)
-
+            PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         if (ActivityCompat.checkSelfPermission(
                 context,
                 Manifest.permission.ACCESS_FINE_LOCATION
@@ -96,15 +86,12 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 // Geofences boli úspešne pridané
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
-                        // you code here
                         Log.d("GeofenceBroadcastReceiver", "novy geofence vytvoreny")
-                        DataRepository.getInstance(context).insertGeofence(
-                            GeofenceEntity(
+                        DataRepository.getInstance(context).apiUpdateGeofence(
                                 location.latitude,
                                 location.longitude,
                                 100.0
                             )
-                        )
                     } catch (e: Exception) {
                         Log.e("GeofenceBroadcastReceiver", "error 7")
                     }
@@ -116,6 +103,5 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 Log.e("GeofenceBroadcastReceiver", "error 6")
             }
         }
-
     }
 }
