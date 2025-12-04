@@ -1,9 +1,10 @@
 package com.example.mobvzadanie.data.model
 
+import androidx.room.Entity
 import com.google.gson.Gson
 import java.io.IOException
 
-
+@Entity(tableName = "users")
 data class User(
     val username: String,
     val email: String,

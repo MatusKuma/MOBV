@@ -1,14 +1,15 @@
-package com.example.mobvzadanie.data.api.helper
+package com.example.mobvzadanie.util
 
 import android.net.Uri
-import androidx.fragment.app.Fragment
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.Fragment
 import java.io.File
 
 class PhotoHelper {
 
-    fun launchGallery(pickMediaLauncher: androidx.activity.result.ActivityResultLauncher<PickVisualMediaRequest>) {
+    fun launchGallery(pickMediaLauncher: ActivityResultLauncher<PickVisualMediaRequest>) {
         val mimeType = "image/jpeg"
         pickMediaLauncher.launch(
             PickVisualMediaRequest(
